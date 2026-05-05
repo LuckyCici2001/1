@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>生活经济学｜全班年级投资沙盘</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:"微软雅黑",sans-serif;background:#f5f7fa;padding:20px;}
+        .wrap{max-width:900px;margin:0 auto;background:#fff;border-radius:12px;padding:25px;box-shadow:0 2px 15px #ddd;}
+        h2{text-align:center;color:#222;margin-bottom:20px;}
+        .tip{background:#eef5ff;padding:10px;border-radius:8px;margin-bottom:20px;line-height:1.6;}
+        .item{margin:12px 0;}
+        label{display:inline-block;width:130px;font-weight:500;}
+        input{width:110px;padding:8px;border:1px #ccc solid;border-radius:4px;font-size:16px;}
+        .total-info{font-size:18px;margin:15px 0;color:#333;}
+        .btn{padding:9px 20px;border:none;border-radius:6px;background:#0066cc;color:#fff;font-size:16px;margin:5px;cursor:pointer;}
+        .btn-teacher{background:#c0392b;}
+        .btn-reset{background:#27ae60;}
+        .res-box{margin-top:20px;padding:15px;background:#f8f9fa;border-radius:8px;}
+        .red{color:#e74c3c;}
+        .green{color:#27ae60;}
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <h2>📊 全班统一投资沙盘｜初始本金10万元</h2>
+        <div class="tip">
+            规则：五类资产相加必须=10万元<br>
+            现实风险排序：储蓄＜债券＜基金＜黄金＜股票
+        </div>
+
+        <div class="item">
+            <label>💵 储蓄（万元）</label>
+            <input type="number" id="cun" placeholder="0">
+        </div>
+        <div class="item">
+            <label>📄 债券（万元）</label>
+            <input type="number" id="zhai" placeholder="0">
+        </div>
+        <div class="item">
+            <label>📈 基金（万元）</label>
+            <input type="number" id="ji" placeholder="0">
+        </div>
+        <div class="item">
+            <label>🥇 黄金（万元）</label>
+            <input type="number" id="huang" placeholder="0">
+        </div>
+        <div class="item">
+            <label>🏦 股票（万元）</label>
+            <input type="number" id="gu" placeholder="0">
+        </div>
+
+        <div class="total-info">
+            已分配总额：<span id="sumNum">0.00</span> 万元
+            <span id="sumTip"></span>
+        </div>
+
+        <button class="btn" onclick="checkSum()">核对总额</button>
+        <button class="btn" onclick="saveMyPlan()">提交本轮投资方案</button>
+        <button class="btn btn-teacher" onclick="teacherSettle()">老师｜统一本轮结算</button>
+        <button class="btn btn-reset" onclick="teacherReset()">老师｜一键重置下一轮</button>
+
+        <div class="res-box" id="resBox"></div>
+    </div>
+
+<script>
+// 贴合现实的收益率区间
+const rule = {
+    cun: { min:0.15, max:0.25 },
+    zhai:{ min:-0.3, max:1.2 },
+    ji:  { min:-3.5, max:3.0 },
+    huang:{ min:-5.0, max:5.0 },
+    gu:  { min:-12.0, max:9.0 }
+};
+
+let nowRate = {};
+window.myPlan = null;
+
+// 核对总额
+functio
